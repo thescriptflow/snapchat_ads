@@ -303,7 +303,7 @@ export default function AboutPage() {
           </s-list-item>
           <s-list-item>
             <s-link href="https://business.snapchat.com" target="_blank">
-              Snapchat Business Manager
+              Snapchat Business Managers and whatsapp
             </s-link>
           </s-list-item>
         </s-unordered-list>
