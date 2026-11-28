@@ -1,0 +1,38 @@
+name = "snap-pixel"
+type = "web_pixel_extension"
+uid = "38105987-71c4-66a3-5689-4745e6378f8af751f989"
+
+runtime_context = "strict"
+
+[settings]
+type = "object"
+
+[settings.fields.pixelId]
+name = "Snap Pixel ID"
+description = "Snapchat Pixel ID configured in the Snapchat Ads app"
+type = "single_line_text_field"
+validations = [
+  { name = "min", value = "1" }
+]
+
+[settings.fields.shop]
+name = "Shop Domain"
+description = "Merchant myshopify.com domain"
+type = "single_line_text_field"
+validations = [
+  { name = "min", value = "1" }
+]
+
+[settings.fields.appUrl]
+name = "App Backend URL"
+description = "Public HTTPS URL of the Snapchat Ads backend"
+type = "single_line_text_field"
+validations = [
+  { name = "min", value = "1" }
+]
+
+[customer_privacy]
+analytics = true
+marketing = true
+preferences = false
+sale_of_data = "enabled"

@@ -1,0 +1,78 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean   @default(false)
+  locale              String?
+  collaborator        Boolean?  @default(false)
+  emailVerified       Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+model SnapchatAccount {
+  id                   String    @id @default(cuid())
+  shop                 String    @unique
+  snapUserId           String?
+  snapOrganizationId   String?
+  snapOrganizationName String?
+  adAccountId          String?
+  adAccountName        String?
+  pixelId              String?
+  pixelName            String?
+  webPixelExtensionId  String?   // Shopify Web Pixel GID once activated
+  catalogId            String?
+  catalogName          String?
+  capiEnabled          Boolean   @default(false)
+  accessTokenEnc       String?   // AES-256-GCM encrypted
+  refreshTokenEnc      String?   // AES-256-GCM encrypted
+  tokenExpiresAt       DateTime?
+  scopes               String?
+  status               String    @default("DISCONNECTED") // CONNECTED | EXPIRED | DISCONNECTED
+  lastCatalogSyncAt    DateTime?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+}
+
+model CatalogSyncLog {
+  id           String   @id @default(cuid())
+  shop         String
+  catalogId    String
+  status       String   // PENDING | SUCCESS | FAILED
+  itemsSynced  Int      @default(0)
+  errorMessage String?
+  createdAt    DateTime @default(now())
+
+  @@index([shop, createdAt])
+}
+
+model ProcessedEvent {
+  id        String   @id @default(cuid())
+  shop      String
+  eventId   String   // Deduplication key shared between Web Pixel & CAPI
+  eventName String   // PURCHASE | START_CHECKOUT | ADD_CART
+  createdAt DateTime @default(now())
+
+  @@unique([shop, eventId])
+  @@index([createdAt])
+}

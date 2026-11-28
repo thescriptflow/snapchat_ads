@@ -1,0 +1,43 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "333ef8b5fd7684d3dd0a2fb04c1e26a5"
+application_url = "https://example.com"
+embedded = true
+name = "Snapchat_ads"
+
+[access_scopes]
+# Minimal scopes required for Web Pixel, Product Catalog Sync, and CAPI order attribution
+scopes = "read_products,read_orders,write_pixels,read_customer_events"
+
+[webhooks]
+api_version = "2027-01"
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/uninstalled"
+  topics = [ "app/uninstalled" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/scopes_update"
+  topics = [ "app/scopes_update" ]
+
+  # Real-time Product Catalog Sync (creations, price/inventory updates, deletions)
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/products"
+  topics = [ "products/create", "products/update", "products/delete" ]
+
+  # Server-Side Conversions API (CAPI) Purchase & Checkout tracking
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/orders"
+  topics = [ "orders/create", "checkouts/create" ]
+
+  # Mandatory GDPR / Privacy Compliance Webhooks (Required for Shopify App Store)
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/compliance"
+  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+
+[auth]
+redirect_urls = [ "https://example.com/api/auth" ]
+
+[build]
+include_config_on_deploy = true
+automatically_update_urls_on_dev = true
